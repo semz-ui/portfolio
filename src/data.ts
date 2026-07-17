@@ -85,10 +85,22 @@ export type Project = {
   accent: string;
   year: string;
   link: string;
+  image?: string;
   storeLinks?: { playStore?: string; appStore?: string };
 };
 
 export const projects: Project[] = [
+  {
+    title: "SPYLT",
+    category: "Personal · GSAP Animation",
+    description:
+      "A high-energy landing page for a fictional protein + caffeine drink, built to push scroll-driven motion. Every interaction — pinned sections, scrub-timed reveals, and playful text transitions — is orchestrated with GSAP ScrollTrigger on a lean Vite setup.",
+    tags: ["Vite", "React", "GSAP", "ScrollTrigger", "Tailwind"],
+    accent: "from-rose-400/30 to-red-500/10",
+    year: "2026",
+    link: "https://gsap-tut-beta.vercel.app/",
+    image: "spylt-gsap.png",
+  },
   {
     title: "Prompt (Grade Up)",
     category: "EdTech · Cross-Platform",

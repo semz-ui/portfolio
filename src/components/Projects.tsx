@@ -86,7 +86,21 @@ function TiltCard({ project, index }: { project: Project; index: number }) {
         </span>
         <span className="font-mono text-xs text-slate-500">{project.year}</span>
       </div>
-      <div className="mt-16 flex items-end justify-between gap-4 sm:mt-24">
+      {project.image && (
+        <div className="mt-6 overflow-hidden rounded-2xl border border-white/10">
+          <img
+            src={project.image}
+            alt={`${project.title} preview`}
+            loading="lazy"
+            className="aspect-[16/9] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+        </div>
+      )}
+      <div
+        className={`flex items-end justify-between gap-4 ${
+          project.image ? "mt-8" : "mt-16 sm:mt-24"
+        }`}
+      >
         <div>
           <h3 className="font-display text-2xl font-semibold text-white sm:text-3xl">
             {project.title}
