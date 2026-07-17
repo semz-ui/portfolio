@@ -38,7 +38,7 @@ export default function Cursor() {
       style={{ x: sx, y: sy }}
     >
       <motion.div
-        className="-ml-3 -mt-3 h-6 w-6 rounded-full border border-accent-soft/80 bg-accent/10 backdrop-blur-sm"
+        className="-ml-3 -mt-3 h-6 w-6 rounded-full border border-ink-950/60 bg-ink-950/[0.06]"
         animate={{
           scale: hovering ? 2.4 : 1,
           opacity: hovering ? 0.6 : 1,

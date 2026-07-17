@@ -26,29 +26,29 @@ export default function Navbar() {
       initial={{ y: -80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
-      className="fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-4"
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-500 ${
+        scrolled
+          ? "border-ink-200 bg-paper/80 backdrop-blur-md"
+          : "border-transparent bg-transparent"
+      }`}
     >
-      <nav
-        className={`flex w-full max-w-3xl items-center justify-between rounded-2xl px-4 py-2.5 transition-all duration-500 ${
-          scrolled ? "glass shadow-lg shadow-black/30" : "border border-transparent"
-        }`}
-      >
+      <nav className="container-x flex items-center justify-between py-4">
         <a
           href="#top"
-          className="group flex items-center gap-2 px-2 font-display text-sm font-semibold tracking-tight text-white"
+          className="group flex items-center gap-3 font-display text-sm font-semibold tracking-tight text-ink-950"
         >
-          <span className="grid h-7 w-7 place-items-center rounded-lg bg-gradient-to-br from-accent to-teal text-xs font-bold text-ink-950 transition-transform duration-300 group-hover:rotate-12">
-            AR
+          <span className="grid h-8 w-8 place-items-center rounded-full bg-ink-950 text-[0.65rem] font-bold tracking-tight text-paper-pure transition-transform duration-300 group-hover:rotate-12">
+            OM
           </span>
           <span className="hidden sm:inline">{profile.name}</span>
         </a>
 
-        <ul className="hidden items-center gap-1 md:flex">
+        <ul className="hidden items-center gap-8 md:flex">
           {links.map((l) => (
             <li key={l.href}>
               <a
                 href={l.href}
-                className="relative rounded-lg px-3 py-1.5 text-sm text-slate-400 transition-colors hover:text-white"
+                className="link-underline text-sm text-ink-600 transition-colors hover:text-ink-950"
               >
                 {l.label}
               </a>
@@ -56,19 +56,19 @@ export default function Navbar() {
           ))}
         </ul>
 
-        <div className="hidden items-center gap-2 md:flex">
+        <div className="hidden items-center gap-3 md:flex">
           <a
             href={profile.sourceUrl}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="View source on GitHub"
-            className="grid h-9 w-9 place-items-center rounded-xl border border-white/10 text-slate-400 transition-colors hover:text-white"
+            className="grid h-9 w-9 place-items-center rounded-full border border-ink-200 text-ink-600 transition-colors hover:border-ink-950 hover:text-ink-950"
           >
             <Github size={16} />
           </a>
           <a
             href="#contact"
-            className="rounded-xl bg-white px-4 py-1.5 text-sm font-medium text-ink-950 transition-transform hover:scale-105 active:scale-95"
+            className="rounded-full bg-ink-950 px-5 py-2 text-sm font-medium text-paper-pure transition-transform hover:scale-105 active:scale-95"
           >
             Let's talk
           </a>
@@ -76,7 +76,7 @@ export default function Navbar() {
 
         <button
           onClick={() => setOpen((v) => !v)}
-          className="grid h-9 w-9 place-items-center rounded-lg text-white md:hidden"
+          className="grid h-9 w-9 place-items-center text-ink-950 md:hidden"
           aria-label="Toggle menu"
         >
           {open ? <X size={20} /> : <Menu size={20} />}
@@ -86,21 +86,23 @@ export default function Navbar() {
       <AnimatePresence>
         {open && (
           <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            className="glass absolute top-20 w-[calc(100%-2rem)] max-w-3xl rounded-2xl p-3 md:hidden"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            className="overflow-hidden border-t border-ink-200 bg-paper-pure md:hidden"
           >
-            {links.map((l) => (
-              <a
-                key={l.href}
-                href={l.href}
-                onClick={() => setOpen(false)}
-                className="block rounded-xl px-4 py-3 text-slate-300 transition-colors hover:bg-white/5 hover:text-white"
-              >
-                {l.label}
-              </a>
-            ))}
+            <div className="container-x py-2">
+              {links.map((l) => (
+                <a
+                  key={l.href}
+                  href={l.href}
+                  onClick={() => setOpen(false)}
+                  className="block border-b border-ink-100 py-4 text-ink-600 transition-colors last:border-0 hover:text-ink-950"
+                >
+                  {l.label}
+                </a>
+              ))}
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

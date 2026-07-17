@@ -6,7 +6,7 @@
 
 @layer base {
   * {
-    @apply border-white/5;
+    @apply border-ink-200;
   }
 
   html {
@@ -14,29 +14,24 @@
   }
 
   body {
-    @apply bg-ink-950 text-slate-300 font-sans antialiased;
-    background-image:
-      radial-gradient(60rem 60rem at 50% -20%, rgba(124, 92, 255, 0.12), transparent),
-      radial-gradient(40rem 40rem at 90% 10%, rgba(45, 212, 191, 0.06), transparent);
-    background-attachment: fixed;
+    @apply bg-paper text-ink-600 font-sans antialiased;
   }
 
   ::selection {
-    @apply bg-accent/30 text-white;
+    @apply bg-ink-950 text-paper-pure;
   }
 
-  /* Custom scrollbar */
   ::-webkit-scrollbar {
     width: 10px;
   }
   ::-webkit-scrollbar-track {
-    @apply bg-ink-950;
+    @apply bg-paper-sunk;
   }
   ::-webkit-scrollbar-thumb {
-    @apply bg-ink-700 rounded-full border-2 border-ink-950;
+    @apply bg-ink-300 rounded-full border-2 border-paper-sunk;
   }
   ::-webkit-scrollbar-thumb:hover {
-    @apply bg-accent/60;
+    @apply bg-ink-500;
   }
 }
 
@@ -45,20 +40,47 @@
     @apply mx-auto w-full max-w-6xl px-6 md:px-10;
   }
 
-  .glass {
-    @apply border border-white/10 bg-white/[0.03] backdrop-blur-xl;
+  /* Editorial surface: paper with a hairline edge, no glow, no blur. */
+  .card {
+    @apply border border-ink-200 bg-paper-pure;
   }
 
-  .gradient-text {
-    @apply bg-gradient-to-r from-white via-accent-soft to-teal bg-clip-text text-transparent;
-  }
-
+  /* Small caps label, preceded by a rule drawn in the component. */
   .eyebrow {
-    @apply inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-1.5 text-xs font-medium uppercase tracking-[0.22em] text-accent-soft;
+    @apply inline-flex items-center gap-3 font-mono text-[0.7rem] font-medium uppercase tracking-label text-ink-600;
   }
 
+  /* Leading is respecified per breakpoint — each text-* size resets line-height,
+     and we need the extra room so a .marked underline never crowds the next line. */
   .section-title {
-    @apply font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl md:text-5xl;
+    @apply font-display text-3xl font-semibold tracking-tight text-ink-950;
+    @apply leading-[1.18] sm:text-4xl sm:leading-[1.18] md:text-5xl md:leading-[1.18];
+  }
+
+  /* Emphasis without colour: an ink underline under key words. */
+  .marked {
+    @apply relative whitespace-nowrap;
+    background-image: linear-gradient(theme("colors.ink.950"), theme("colors.ink.950"));
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 100% 2px;
+    padding-bottom: 0.08em;
+  }
+
+  .tag {
+    @apply rounded-full border border-ink-200 bg-paper-sunk px-3 py-1 text-xs text-ink-600;
+  }
+
+  .link-underline {
+    @apply relative text-ink-950 no-underline;
+    background-image: linear-gradient(theme("colors.ink.950"), theme("colors.ink.950"));
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 1px;
+    transition: background-size 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .link-underline:hover {
+    background-size: 100% 1px;
   }
 }
 
@@ -71,12 +93,13 @@
   }
 }
 
+/* Paper grain — keeps large white fields from reading as flat screen-white. */
 .noise::before {
   content: "";
   position: fixed;
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  opacity: 0.035;
+  opacity: 0.028;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
