@@ -82,7 +82,6 @@ export type Project = {
   category: string;
   description: string;
   tags: string[];
-  accent: string;
   year: string;
   link: string;
   image?: string;
@@ -96,7 +95,6 @@ export const projects: Project[] = [
     description:
       "A high-energy landing page for a fictional protein + caffeine drink, built to push scroll-driven motion. Every interaction — pinned sections, scrub-timed reveals, and playful text transitions — is orchestrated with GSAP ScrollTrigger on a lean Vite setup.",
     tags: ["Vite", "React", "GSAP", "ScrollTrigger", "Tailwind"],
-    accent: "from-rose-400/30 to-red-500/10",
     year: "2026",
     link: "https://gsap-tut-beta.vercel.app/",
     image: "spylt-gsap.png",
@@ -107,7 +105,6 @@ export const projects: Project[] = [
     description:
       "Architected and led a cross-platform EdTech app (iOS, Android, Web) on React Native + Expo, owning full technical direction end-to-end. Overhauled CI/CD off Bitrise to a self-managed Jenkins + DigitalOcean + Fastlane stack — eliminating $200+/month in vendor cost. Engineered an offline-first data layer with WatermelonDB + GraphQL sync reconciliation for low-connectivity regions.",
     tags: ["React Native", "Expo", "TypeScript", "WatermelonDB", "GraphQL", "Jenkins", "Fastlane"],
-    accent: "from-violet-500/30 to-fuchsia-500/10",
     year: "2025",
     link: "#",
     storeLinks: {
@@ -121,7 +118,6 @@ export const projects: Project[] = [
     description:
       "Owned and shipped a production fintech platform serving 10,000+ users — full payroll, payslip, and pension remittance flows, seven statutory tax types (PAYE, VAT, WHT, CIT, NHF, ECSL, TET), wallet, invoicing, payment links, and third-party API integrations.",
     tags: ["React", "TypeScript", "Tailwind", "Redux Toolkit"],
-    accent: "from-teal-400/30 to-cyan-500/10",
     year: "2024",
     link: "https://tpay.com.ng/",
     storeLinks: {
@@ -135,7 +131,6 @@ export const projects: Project[] = [
     description:
       "Built and launched a full food delivery app solo while still in university — owned architecture, implementation, and App Store / Play Store deployment end-to-end. Integrated Paystack payment gateway including webhook reconciliation to eliminate failed and stuck transactions.",
     tags: ["React Native", "Expo", "Paystack", "Offline Caching"],
-    accent: "from-amber-400/30 to-orange-500/10",
     year: "2022",
     link: "#",
     storeLinks: {
@@ -149,7 +144,6 @@ export const projects: Project[] = [
     description:
       "Built and maintained the public-facing site and internal admin dashboard supporting fundraising and program operations. Designed a donation tracking system, CMS modules, and volunteer management tooling — replacing manual workflows with self-serve admin capabilities.",
     tags: ["React", "TypeScript", "Tailwind"],
-    accent: "from-sky-400/30 to-indigo-500/10",
     year: "2023",
     link: "https://chessinslumsafrica.com/",
   },

@@ -9,6 +9,7 @@ type Props = {
   onClick?: () => void;
   className?: string;
   strength?: number;
+  "aria-label"?: string;
 };
 
 /** Button/link that subtly pulls toward the cursor (magnetic effect). */
@@ -19,6 +20,7 @@ export default function MagneticButton({
   onClick,
   className = "",
   strength = 0.35,
+  "aria-label": ariaLabel,
 }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const x = useMotionValue(0);
@@ -57,13 +59,19 @@ export default function MagneticButton({
 
   if (href) {
     return (
-      <a href={href} download={download} onClick={onClick} className="inline-block">
+      <a
+        href={href}
+        download={download}
+        onClick={onClick}
+        aria-label={ariaLabel}
+        className="inline-block"
+      >
         {inner}
       </a>
     );
   }
   return (
-    <button onClick={onClick} className="inline-block">
+    <button onClick={onClick} aria-label={ariaLabel} className="inline-block">
       {inner}
     </button>
   );
