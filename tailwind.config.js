@@ -4,28 +4,36 @@ export default {
   theme: {
     extend: {
       colors: {
+        // Single neutral ramp — the whole site is built from these.
         ink: {
-          950: "#05060a",
-          900: "#0a0b12",
-          800: "#11131d",
-          700: "#1a1d2b",
+          50: "#f7f7f7",
+          100: "#ededed",
+          200: "#e0e0e0",
+          300: "#c8c8c8",
+          400: "#a1a1a1",
+          500: "#787878",
+          600: "#565656",
+          700: "#3d3d3d",
+          800: "#252525",
+          900: "#141414",
+          950: "#0a0a0a",
         },
-        accent: {
-          DEFAULT: "#7c5cff",
-          soft: "#a78bfa",
-          glow: "#6d4dff",
+        paper: {
+          DEFAULT: "#fbfbfa",
+          pure: "#ffffff",
+          sunk: "#f4f4f3",
         },
-        teal: "#2dd4bf",
-        amber: "#fbbf24",
       },
       fontFamily: {
         sans: ["Inter", "system-ui", "sans-serif"],
         display: ["Space Grotesk", "Inter", "sans-serif"],
         mono: ["JetBrains Mono", "monospace"],
       },
+      letterSpacing: {
+        label: "0.28em",
+      },
       animation: {
         marquee: "marquee 32s linear infinite",
-        "spin-slow": "spin 14s linear infinite",
         float: "float 6s ease-in-out infinite",
       },
       keyframes: {
@@ -37,10 +45,6 @@ export default {
           "0%, 100%": { transform: "translateY(0)" },
           "50%": { transform: "translateY(-12px)" },
         },
-      },
-      backgroundImage: {
-        "grid-fade":
-          "radial-gradient(circle at 50% 0%, rgba(124,92,255,0.18), transparent 55%)",
       },
     },
   },
