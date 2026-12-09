@@ -90,14 +90,22 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    title: "SPYLT",
-    category: "Personal · GSAP Animation",
+    title: "Observe",
+    category: "Personal · Product Analytics",
     description:
-      "A high-energy landing page for a fictional protein + caffeine drink, built to push scroll-driven motion. Every interaction — pinned sections, scrub-timed reveals, and playful text transitions — is orchestrated with GSAP ScrollTrigger on a lean Vite setup.",
-    tags: ["Vite", "React", "GSAP", "ScrollTrigger", "Tailwind"],
+      "An Amplitude-style product analytics platform, written entirely in TypeScript. It has a drop-in SDK that auto-captures user interactions, a NestJS ingestion API with multi-tenant hashed API keys, Postgres via Prisma, Redis-backed infrastructure, and a Next.js dashboard for charting events. CI runs lint, unit and end-to-end tests.",
+    tags: ["TypeScript", "NestJS", "Next.js", "Prisma", "PostgreSQL", "Redis", "TanStack Query", "Recharts"],
     year: "2026",
-    link: "https://gsap-tut-beta.vercel.app/",
-    image: "spylt-gsap.png",
+    link: "https://github.com/semz-ui/observe",
+  },
+  {
+    title: "Reelo",
+    category: "Personal · AI Video Studio",
+    description:
+      "An AI video studio: describe a clip, and Reelo generates it with OpenAI Sora or Kling, optionally adds music and AI voice-over, then publishes it to YouTube and Instagram immediately or on a schedule (Facebook and TikTok are next). A Claude-powered agent runs the same flow conversationally and waits for approval before posting. Credit-based billing runs on Stripe. I built it alone: an Express API with a modular onion architecture, a React web app and an Expo mobile app.",
+    tags: ["TypeScript", "Express", "MongoDB", "Redis", "React", "React Native", "Expo", "Stripe", "Claude API"],
+    year: "2026",
+    link: "https://github.com/semz-ui/creators",
   },
   {
     title: "Prompt (Grade Up)",
@@ -146,6 +154,16 @@ export const projects: Project[] = [
     tags: ["React", "TypeScript", "Tailwind"],
     year: "2023",
     link: "https://chessinslumsafrica.com/",
+  },
+  {
+    title: "SPYLT",
+    category: "Personal · GSAP Animation",
+    description:
+      "A high-energy landing page for a fictional protein + caffeine drink, built to push scroll-driven motion. Every interaction — pinned sections, scrub-timed reveals, and playful text transitions — is orchestrated with GSAP ScrollTrigger on a lean Vite setup.",
+    tags: ["Vite", "React", "GSAP", "ScrollTrigger", "Tailwind"],
+    year: "2026",
+    link: "https://gsap-tut-beta.vercel.app/",
+    image: "spylt-gsap.png",
   },
 ];
 
